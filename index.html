@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="en" data-asset-v="9f393bdbd2">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BRAVER | Reusable RGBA Videos from RGB References</title>
+  <meta name="description" content="BRAVER generates RGBA animations with foreground color and transparency from text, RGB images, or RGB videos, without input mattes or a separate matting stage.">
+  <meta property="og:title" content="BRAVER: Animating RGB References into Reusable RGBA Videos">
+  <meta property="og:description" content="RGBA animations from text, RGB images, or RGB videos, ready to composite over any background.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://longxiang-ai.github.io/BRAVER/static/img/teaser.png">
+  <meta property="og:url" content="https://longxiang-ai.github.io/BRAVER/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://longxiang-ai.github.io/BRAVER/">
+  <link rel="icon" href="static/img/icon.svg?v=337af5a3f4" type="image/svg+xml">
+  <link rel="stylesheet" href="static/css/site.css?v=c53432b3c0">
+  <script src="static/js/site.js?v=f9abc6f926" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<section class="hero" id="top" aria-labelledby="project-title">
+  <div class="hero-bands" aria-hidden="true">
+    <div class="hero-band"><div class="hero-band-track">
+      <video class="hero-band-video" muted loop playsinline preload="metadata" poster="static/media/hero/band-1.jpg?v=bc03dc4acc" src="static/media/hero/band-1.mp4?v=81c53bb1e7"></video>
+      <video class="hero-band-video" muted loop playsinline preload="metadata" poster="static/media/hero/band-1.jpg?v=bc03dc4acc" src="static/media/hero/band-1.mp4?v=81c53bb1e7"></video>
+    </div></div>
+    <div class="hero-band"><div class="hero-band-track">
+      <video class="hero-band-video" muted loop playsinline preload="metadata" poster="static/media/hero/band-2.jpg?v=c35c3d8607" src="static/media/hero/band-2.mp4?v=86bfc2a66f"></video>
+      <video class="hero-band-video" muted loop playsinline preload="metadata" poster="static/media/hero/band-2.jpg?v=c35c3d8607" src="static/media/hero/band-2.mp4?v=86bfc2a66f"></video>
+    </div></div>
+    <div class="hero-band"><div class="hero-band-track">
+      <video class="hero-band-video" muted loop playsinline preload="metadata" poster="static/media/hero/band-3.jpg?v=d7536476c9" src="static/media/hero/band-3.mp4?v=9f9a6c90aa"></video>
+      <video class="hero-band-video" muted loop playsinline preload="metadata" poster="static/media/hero/band-3.jpg?v=d7536476c9" src="static/media/hero/band-3.mp4?v=9f9a6c90aa"></video>
+    </div></div>
+    <div class="hero-band"><div class="hero-band-track">
+      <video class="hero-band-video" muted loop playsinline preload="metadata" poster="static/media/hero/band-4.jpg?v=98bae455d0" src="static/media/hero/band-4.mp4?v=7d20d52e2b"></video>
+      <video class="hero-band-video" muted loop playsinline preload="metadata" poster="static/media/hero/band-4.jpg?v=98bae455d0" src="static/media/hero/band-4.mp4?v=7d20d52e2b"></video>
+    </div></div>
+  </div>
+
+  <div class="hero-content">
+    <h1 id="project-title">BRAVER</h1>
+    <p class="paper-title">Animating RGB References<br>into Reusable RGBA Videos</p>
+    <p class="hero-copy">Text, an RGB image, or an RGB video in. An animation with its own alpha channel out.</p>
+
+    <div class="hero-publication">
+      <div class="author-list" aria-label="Authors in publication order">
+        <span>Mingwei Li<sup>1,2</sup></span>
+        <span>Shuning Chang<sup>2</sup></span>
+        <span>Yi Yang<sup>1</sup></span>
+      </div>
+      <p class="affiliation"><sup>1</sup> Zhejiang University <span class="affiliation-gap"></span> <sup>2</sup> ByteDance</p>
+
+      <nav class="hero-resources" aria-label="Project resources">
+        <span class="hero-resource is-pending" aria-disabled="true" title="The arXiv link will be added once the preprint is posted">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 3v5h5M10 13h6M10 17h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>Paper</span><small>arXiv coming soon</small>
+        </span>
+        <a class="hero-resource" href="#film">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor"/></svg>
+          <span>Video</span>
+        </a>
+        <a class="hero-resource resource-cite" href="#cite">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17v-4.5C5 9 6.8 7 10 6.5M14 17v-4.5c0-3.500 1.800-5.500 5-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="4" y="12.500" width="5" height="5" rx="1" fill="currentColor"/><rect x="13" y="12.500" width="5" height="5" rx="1" fill="currentColor"/></svg>
+          <span>Cite</span>
+        </a>
+      </nav>
+    </div>
+
+    <section class="preview" aria-labelledby="preview-heading" data-preview data-src="static/media/v2v/snowflake.mp4?v=40b3cf6726">
+      <div class="preview-heading">
+        <h2 id="preview-heading">Snowflake</h2>
+        <button type="button" class="preview-toggle" data-preview-toggle aria-label="Pause the snowflake">Pause</button>
+      </div>
+      <div class="preview-frames">
+        <figure><canvas data-view="input" width="400" height="400" role="img" aria-label="Snowflake, RGB input video"></canvas><figcaption>Input RGB</figcaption></figure>
+        <figure><canvas data-view="alpha" width="400" height="400" role="img" aria-label="Snowflake, predicted alpha"></canvas><figcaption>Alpha</figcaption></figure>
+        <figure><canvas data-view="composite" data-bg="checker" width="400" height="400" role="img" aria-label="Snowflake, predicted RGBA over a checkerboard"></canvas><figcaption>On checker</figcaption></figure>
+        <figure><canvas data-view="composite" data-bg="gradient" data-a="#1b2a4e" data-b="#e8894a" width="400" height="400" role="img" aria-label="Snowflake, predicted RGBA over a dusk gradient"></canvas><figcaption>On dusk</figcaption></figure>
+        <figure><canvas data-view="composite" data-bg="gradient" data-a="#0c3b33" data-b="#7fbf8f" width="400" height="400" role="img" aria-label="Snowflake, predicted RGBA over a green gradient"></canvas><figcaption>On green</figcaption></figure>
+      </div>
+    </section>
+  </div>
+</section>
+
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="BRAVER, back to top">
+    <img class="brand-mark" src="static/img/icon.svg?v=337af5a3f4" alt="" width="28" height="28">
+    BRAVER
+  </a>
+  <nav id="site-nav" aria-label="Main navigation">
+    <a href="#film">Overview</a>
+    <a href="#task">Task</a>
+    <a href="#abstract">Abstract</a>
+    <a href="#generation">Generation</a>
+    <a href="#method">Method</a>
+    <a href="#viewer">Videos</a>
+    <a href="#reuse">Reuse</a>
+    <a href="#panels">Panels</a>
+    <a href="#results">Results</a>
+    <a href="#cite">Cite</a>
+  </nav>
+  <button class="menu" type="button" aria-controls="site-nav" aria-expanded="false">Menu</button>
+</header>
+
+<main id="main">
+
+<section class="section film-section" id="film" aria-labelledby="film-heading">
+  <div class="section-heading">
+    <h2 id="film-heading">The film</h2>
+  </div>
+  <video id="project-film" controls preload="metadata" playsinline poster="static/video/braver_film.jpg?v=6bd3079e86" src="static/video/braver_film.mp4?v=cdfc5cb68a">
+    <track kind="captions" srclang="en" label="English" src="static/video/braver_film.vtt?v=b33cc7285e">
+  </video>
+</section>
+
+<section class="section task-section" id="task">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">01 / Task definition</p>
+      <h2>RGB references in, a reusable RGBA video out.</h2>
+    </div>
+    <p>Generate foreground color and alpha together, from text, an RGB image, or an RGB video, with no input matte.</p>
+  </div>
+  <div class="task-layout">
+    <div class="task-copy">
+      <h3>From an ordinary reference to a layer you can place anywhere.</h3>
+      <p>An RGB image or video mixes the subject with whatever surrounds it. BRAVER takes a text prompt and, optionally, such a reference, and predicts straight foreground color <strong>F</strong> and alpha <strong>α</strong> for every frame.</p>
+      <div class="input-key" aria-label="Input types">
+        <span>Text</span><span>RGB image</span><span>RGB video</span>
+      </div>
+      <p>Text alone specifies the asset. An image anchors its appearance while the model animates it. A video supplies the foreground sequence to extract, keeping its observed motion and timing.</p>
+      <p><strong>The background belongs to the reference, never to the output.</strong> Visual inputs keep their original backgrounds; no matte, mask or chroma key is supplied, and no matting model runs on the result.</p>
+    </div>
+    <figure class="task-figure task-demo" aria-label="One example for each input type">
+      <div class="demo-head" aria-hidden="true"><span>Input</span><span></span><span>BRAVER RGBA</span></div>
+      <div class="demo-row">
+        <span class="demo-label">Text</span>
+        <div class="demo-in demo-prompt"><p>A clear water splash forms a crown with fine droplets at its rim, then slowly settles as the drops fall.</p></div>
+        <span class="demo-arrow" aria-hidden="true"></span>
+        <video class="demo-out" data-autoplay muted loop playsinline preload="none" poster="static/media/task/water-crown-checker.jpg?v=c77b9e7131" src="static/media/gallery/water-crown/checker.mp4?v=fc9d4eda7e" aria-label="Generated water crown over a checkerboard"></video>
+      </div>
+      <div class="demo-row">
+        <span class="demo-label">RGB image</span>
+        <img class="demo-in" src="static/media/task/image_in.jpg?v=29eb9adc1d" alt="RGB reference: a moon jellyfish in an aquarium tank" loading="lazy">
+        <span class="demo-arrow" aria-hidden="true"></span>
+        <video class="demo-out" data-autoplay muted loop playsinline preload="none" poster="static/media/task/moon-jellyfish-checker.jpg?v=c98d2c80e3" src="static/media/gallery/moon-jellyfish/checker.mp4?v=ba47ac8683" aria-label="The jellyfish animated as RGBA over a checkerboard, the tank left behind"></video>
+      </div>
+      <div class="demo-row">
+        <span class="demo-label">RGB video</span>
+        <video class="demo-in" data-autoplay muted loop playsinline preload="none" poster="static/media/task/video_in.jpg?v=683f2514d3" src="static/media/task/video_in.mp4?v=0b20aa66ad" aria-label="RGB video: a glass koi in front of a temple gate"></video>
+        <span class="demo-arrow" aria-hidden="true"></span>
+        <video class="demo-out" data-autoplay muted loop playsinline preload="none" poster="static/media/task/video_out.jpg?v=27faf1acae" src="static/media/task/video_out.mp4?v=4172c40189" aria-label="The koi extracted as RGBA over a checkerboard"></video>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="section abstract-section" id="abstract">
+  <h2>Abstract</h2>
+  <p class="abstract-text">Creating reusable RGBA animations from RGB references requires preserving the intended foreground and its transparency while separating it from the surrounding background. We introduce <strong>BRAVER</strong>, to our knowledge the first unified framework for text-conditioned RGBA generation, RGB-image-guided animation, and foreground extraction from RGB videos without input mattes. We propose region-aware alpha supervision that combines opaque-core gradient regularization with <strong>Fine-grained Alpha Detail Enhancement (FADE)</strong> to suppress opacity artifacts while preserving fine boundaries and graded translucency. A pretrained video prior is adapted to this RGBA representation through shared adaptation and task modulation. Background-diverse reference training pairs composited RGB inputs with their original RGBA targets, encouraging foreground preservation across varying backgrounds without a separate output-matting stage. We curate <strong>AlphaElements</strong>, with approximately 240K videos for reconstruction training and a 60K-pair video–text subset for conditional generation. Compared with Wan-Alpha, our VAE improves alpha and premultiplied-RGB reconstruction PSNR by <strong>0.905</strong> and <strong>1.386 dB</strong>, respectively. BRAVER leads the evaluated baselines on four of five text-conditioned metrics and all three image-conditioned metrics; a direct alpha evaluation on 300 text prompts finds edge defects in <strong>2.3%</strong> of its outputs, versus 20.3% for RGB generation followed by matting. On 500 V2RGBA cases, it reduces alpha MAD by <strong>66.9%</strong> and background leakage by <strong>65.5%</strong> relative to the best baseline for each metric, demonstrating improved foreground recovery and cross-background compositing fidelity.</p>
+</section>
+
+<section class="band-dark" id="generation">
+<div class="section generation-section">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">02 / Text and image references</p>
+      <h2>Assets from a prompt or a picture.</h2>
+    </div>
+    <p>Each tile is a generated RGBA result placed over a backdrop the model never saw. Switch the view to see exactly what is transparent.</p>
+  </div>
+
+  <div class="fact-row">
+    <div><strong>3</strong><span>input types, one model</span></div>
+    <div><strong>49</strong><span>frames per clip, at 16 fps</span></div>
+    <div><strong>~240K</strong><span>RGBA videos for reconstruction training</span></div>
+    <div><strong>~60K</strong><span>video–text pairs for generation training</span></div>
+  </div>
+
+  <div class="gallery-controls">
+    <div class="category-list" role="tablist" aria-label="Input type">
+      <button type="button" role="tab" aria-selected="true" aria-controls="panel-text" id="tab-text" data-category="text"><span>Text prompt</span><b>24</b></button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="panel-image" id="tab-image" data-category="image" tabindex="-1"><span>RGB image</span><b>8</b></button>
+    </div>
+    <div class="view-switch" role="group" aria-label="Show the results">
+      <button type="button" aria-pressed="true" data-asset-view="scene">On a scene</button>
+      <button type="button" aria-pressed="false" data-asset-view="checker">Checkerboard</button>
+      <button type="button" aria-pressed="false" data-asset-view="alpha">Alpha</button>
+    </div>
+  </div>
+
+  <div class="category-panel" role="tabpanel" id="panel-text" aria-labelledby="tab-text" data-panel="text">
+    <p class="category-description">A prompt names the subject, its style and its motion. Foreground color and opacity are generated together, so there is no backdrop to remove afterwards.</p>
+    <div class="asset-grid">
+          <figure class="asset-tile"><video data-autoplay data-asset="gauze-ribbon" muted loop playsinline preload="none" data-poster="static/media/gallery/gauze-ribbon/poster.jpg?v=1369cec78d" src="static/media/gallery/gauze-ribbon/scene.mp4?v=0d67e688ac" aria-label="A lilac gauze ribbon ripples"></video><figcaption>A lilac gauze ribbon ripples</figcaption></figure>
+          <figure class="asset-tile"><video data-autoplay data-asset="water-crown" muted loop playsinline preload="none" data-poster="static/media/gallery/water-crown/poster.jpg?v=23d136ee54" src="static/media/gallery/water-crown/scene.mp4?v=e847160251" aria-label="A water crown falls back"></video><figcaption>A water crown falls back</figcaption></figure>
+          <figure class="asset-tile"><video data-autoplay data-asset="smoke-ring" muted loop playsinline preload="none" data-poster="static/media/gallery/smoke-ring/poster.jpg?v=69b494352f" src="static/media/gallery/smoke-ring/scene.mp4?v=d5f5f7d334" aria-label="A smoke ring drifts apart"></video><figcaption>A smoke ring drifts apart</figcaption></figure>
+          <figure class="asset-tile"><video data-autoplay data-asset="steam-plume" muted loop playsinline preload="none" data-poster="static/media/gallery/steam-plume/poster.jpg?v=771fc3ca7a" src="static/media/gallery/steam-plume/scene.mp4?v=eb7104664e" aria-label="A plume of steam bends and settles"></video><figcaption>A plume of steam bends and settles</figcaption></figure>
+          <figure class="asset-tile"><video data-autoplay data-asset="violet-smoke" muted loop playsinline preload="none" data-poster="static/media/gallery/violet-smoke/poster.jpg?v=11a4f7878f" src="static/media/gallery/violet-smoke/scene.mp4?v=339a286463" aria-label="Violet smoke spirals up"></video><figcaption>Violet smoke spirals up</figcaption></figure>
+          <figure class="asset-tile"><video data-autoplay data-asset="satin-bow" muted loop playsinline preload="none" data-poster="static/media/gallery/satin-bow/poster.jpg?v=33f737f6ed" src="static/media/gallery/satin-bow/scene.mp4?v=0ef1721375" aria-label="A silver satin bow lifts its tails"></video><figcaption>A silver satin bow lifts its tails</figcaption></figure>
+          <figure class="asset-tile"><video data-autoplay data-asset="blue-fire-ring" muted loop playsinline preload="none" data-poster="static/media/gallery/blue-fire-ring/poster.jpg?v=5e6cd468fa" src="static/media/gallery/blue-fire-ring/scene.mp4?v=665533043e" aria-label="A ring of blue fire turns"></video><figcaption>A ring of blue fire turns</figcaption></figure>
+          <figure class="asset-tile"><video data-autoplay data-asset="burning-trail" muted loop playsinline preload="none" data-poster="static/media/gallery/burning-trail/poster.jpg?v=8c44dda1cc" src="static/media/gallery/burning-trail/scene.mp4?v=7c439636ce" aria-label="A burning trail sheds sparks"></video><figcaption>A burning trail sheds sparks</figcaption></figure>
+          <figure class="asset-tile"><video data-autoplay data-asset="fireball" muted loop playsinline preload="none" data-poster="static/media/gallery/fireball/poster.jpg?v=4ee6dc9a9d" src="static/media/gallery/fireball/scene.mp4?v=ae57c64485" aria-label="A fireball swells and settles"></video><figcaption>A fireball swells and settles</figcaption></figure>
+          <figure class="asset-tile"><video data-autoplay data-asset="ice-shards" muted loop playsinline preload="none" data-poster="static/media/gallery/ice-shards/poster.jpg?v=de4aad051f" src="static/media/gallery/ice-shards/scene.mp4?v=a42536fd78" aria-label="Ice shards burst outward"></video><figcaption>Ice shards burst outward</figcaption></figure>
+          <figure class="asset-tile"><video data-autoplay data-asset="pink-petals" muted loop playsinline preload="none" data-poster="static/media/gallery/pink-petals/poster.jpg?v=862d2d503f" src="static/media/gallery/pink-petals/scene.mp4?v=6671d3bdf2" aria-label="Pink petals toss and fall"></video><figcaption>Pink petals toss and fall</figcaption></figure>
+          <figure class="asset-tile"><video data-autoplay data-asset="light-ribbon" muted loop playsinline preload="none" data-poster="static/media/gallery/light-ribbon/poster.jpg?v=6872ccf876" src="static/media/gallery/light-ribbon/scene.mp4?v=1360343ad9" aria-label="A ribbon of light curls and fades"></video><figcaption>A ribbon of light curls and fades</figcaption></figure>
+          <figure class="asset-tile"><video data-autoplay data-asset="lilac-smoke" muted loop playsinline preload="none" data-poster="static/media/gallery/lilac-smoke/poster.jpg?v=c49379a1bd" src="static/media/gallery/lilac-smoke/scene.mp4?v=1fa0265730" aria-label="Lilac smoke swells and drifts"></video><figcaption>Lilac smoke swells and drifts</figcaption></figure>
+          <figure class="asset-tile"><video data-autoplay data-asset="liquid-stream" muted loop playsinline preload="none" data-poster="static/media/gallery/liquid-stream/poster.jpg?v=c7b2b3d480" src="static/media/gallery/liquid-stream/scene.mp4?v=78da9709dc" aria-label="A stream of liquid breaks into drops"></video><figcaption>A stream of liquid breaks into drops</figcaption></figure>
+          <figure class="asset-tile"><video data-autoplay data-asset="dandelion" muted loop playsinline preload="none" data-poster="static/media/gallery/dandelion/poster.jpg?v=b5c377ae46" src="static/media/gallery/dandelion/scene.mp4?v=7e25903a7b" aria-label="A dandelion sways"></video><figcaption>A dandelion sways</figcaption></figure>
+          <figure class="asset-tile"><video data-autoplay data-asset="fern" muted loop playsinline preload="none" data-poster="static/media/gallery/fern/poster.jpg?v=9403310955" src="static/media/gallery/fern/scene.mp4?v=8c274be31c" aria-label="A fern frond unfurls"></video><figcaption>A fern frond unfurls</figcaption></figure>
+          <figure class="asset-tile"><video data-autoplay data-asset="hourglass" muted loop playsinline preload="none" data-poster="static/media/gallery/hourglass/poster.jpg?v=6335f8dc8b" src="static/media/gallery/hourglass/scene.mp4?v=9e732615e2" aria-label="An hourglass turns over"></video><figcaption>An hourglass turns over</figcaption></figure>
+          <figure class="asset-tile"><video data-autoplay data-asset="golden-stardust" muted loop playsinline preload="none" data-poster="static/media/gallery/golden-stardust/poster.jpg?v=92351a8062" src="static/media/gallery/golden-stardust/scene.mp4?v=3e6a4e5d2e" aria-label="Golden stardust spirals upward"></video><figcaption>Golden stardust spirals upward</figcaption></figure>
+          <figure class="asset-tile"><video data-autoplay data-asset="koi" muted loop playsinline preload="none" data-poster="static/media/gallery/koi/poster.jpg?v=293f661206" src="static/media/gallery/koi/scene.mp4?v=e7671556cc" aria-label="A koi swims in an arc"></video><figcaption>A koi swims in an arc</figcaption></figure>
+          <figure class="asset-tile"><video data-autoplay data-asset="iris" muted loop playsinline preload="none" data-poster="static/media/gallery/iris/poster.jpg?v=c81e17aec0" src="static/media/gallery/iris/scene.mp4?v=15d9f07a71" aria-label="An iris folds and opens"></video><figcaption>An iris folds and opens</figcaption></figure>
+          <figure class="asset-tile"><video data-autoplay data-asset="maple-leaf" muted loop playsinline preload="none" data-poster="static/media/gallery/maple-leaf/poster.jpg?v=a3be525b03" src="static/media/gallery/maple-leaf/scene.mp4?v=84b6e27647" aria-label="A maple leaf turns over"></video><figcaption>A maple leaf turns over</figcaption></figure>
+          <figure class="asset-tile"><video data-autoplay data-asset="embers" muted loop playsinline preload="none" data-poster="static/media/gallery/embers/poster.jpg?v=966fb5533c" src="static/media/gallery/embers/scene.mp4?v=79946aeb4d" aria-label="Embers rise and scatter"></video><figcaption>Embers rise and scatter</figcaption></figure>
+          <figure class="asset-tile"><video data-autoplay data-asset="lightning" muted loop playsinline preload="none" data-poster="static/media/gallery/lightning/poster.jpg?v=e3f0aaa8ed" src="static/media/gallery/lightning/scene.mp4?v=5862600a5f" aria-label="Lightning forks outward"></video><figcaption>Lightning forks outward</figcaption></figure>
+          <figure class="asset-tile"><video data-autoplay data-asset="origami-crane" muted loop playsinline preload="none" data-poster="static/media/gallery/origami-crane/poster.jpg?v=d217c94e1d" src="static/media/gallery/origami-crane/scene.mp4?v=0a65f1956c" aria-label="An origami crane lifts its wings"></video><figcaption>An origami crane lifts its wings</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="category-panel" role="tabpanel" id="panel-image" aria-labelledby="tab-image" data-panel="image" hidden>
+    <p class="category-description">Given an RGB image and a prompt, BRAVER animates the subject and leaves the reference background behind. No matte is supplied.</p>
+    <div class="asset-pair-grid">
+          <figure class="asset-pair">
+            <div class="asset-pair-frames">
+              <div><img src="static/media/gallery/moon-jellyfish/ref.jpg?v=216f313f2b" alt="RGB reference: a moon jellyfish pulses upward" loading="lazy"><span>RGB reference</span></div>
+              <div><video data-autoplay data-asset="moon-jellyfish" muted loop playsinline preload="none" data-poster="static/media/gallery/moon-jellyfish/poster.jpg?v=f39dbe061c" src="static/media/gallery/moon-jellyfish/scene.mp4?v=dfbbbcfa40" aria-label="A moon jellyfish pulses upward"></video><span>BRAVER output</span></div>
+            </div>
+            <figcaption>A moon jellyfish pulses upward</figcaption>
+          </figure>
+          <figure class="asset-pair">
+            <div class="asset-pair-frames">
+              <div><img src="static/media/gallery/violet-potion/ref.jpg?v=53203a0fe8" alt="RGB reference: a potion bubbles over with violet smoke" loading="lazy"><span>RGB reference</span></div>
+              <div><video data-autoplay data-asset="violet-potion" muted loop playsinline preload="none" data-poster="static/media/gallery/violet-potion/poster.jpg?v=e0a17b85ae" src="static/media/gallery/violet-potion/scene.mp4?v=702246f7d8" aria-label="A potion bubbles over with violet smoke"></video><span>BRAVER output</span></div>
+            </div>
+            <figcaption>A potion bubbles over with violet smoke</figcaption>
+          </figure>
+          <figure class="asset-pair">
+            <div class="asset-pair-frames">
+              <div><img src="static/media/gallery/cloth-ghost/ref.jpg?v=6902731921" alt="RGB reference: a cloth ghost floats and waves" loading="lazy"><span>RGB reference</span></div>
+              <div><video data-autoplay data-asset="cloth-ghost" muted loop playsinline preload="none" data-poster="static/media/gallery/cloth-ghost/poster.jpg?v=2b3f7d32f1" src="static/media/gallery/cloth-ghost/scene.mp4?v=62562a5779" aria-label="A cloth ghost floats and waves"></video><span>BRAVER output</span></div>
+            </div>
+            <figcaption>A cloth ghost floats and waves</figcaption>
+          </figure>
+          <figure class="asset-pair">
+            <div class="asset-pair-frames">
+              <div><img src="static/media/gallery/crystal-phoenix/ref.jpg?v=7e64629899" alt="RGB reference: a crystal phoenix spreads its wings" loading="lazy"><span>RGB reference</span></div>
+              <div><video data-autoplay data-asset="crystal-phoenix" muted loop playsinline preload="none" data-poster="static/media/gallery/crystal-phoenix/poster.jpg?v=af8baa33b8" src="static/media/gallery/crystal-phoenix/scene.mp4?v=0e8d0d77ce" aria-label="A crystal phoenix spreads its wings"></video><span>BRAVER output</span></div>
+            </div>
+            <figcaption>A crystal phoenix spreads its wings</figcaption>
+          </figure>
+          <figure class="asset-pair">
+            <div class="asset-pair-frames">
+              <div><img src="static/media/gallery/blue-flame-fox/ref.jpg?v=a34d6fbbbe" alt="RGB reference: a fox of blue flame flicks its tails" loading="lazy"><span>RGB reference</span></div>
+              <div><video data-autoplay data-asset="blue-flame-fox" muted loop playsinline preload="none" data-poster="static/media/gallery/blue-flame-fox/poster.jpg?v=76d15d2b48" src="static/media/gallery/blue-flame-fox/scene.mp4?v=0c94de0c31" aria-label="A fox of blue flame flicks its tails"></video><span>BRAVER output</span></div>
+            </div>
+            <figcaption>A fox of blue flame flicks its tails</figcaption>
+          </figure>
+          <figure class="asset-pair">
+            <div class="asset-pair-frames">
+              <div><img src="static/media/gallery/light-bird/ref.jpg?v=74b24c1708" alt="RGB reference: a bird of light flutters in a brass cage" loading="lazy"><span>RGB reference</span></div>
+              <div><video data-autoplay data-asset="light-bird" muted loop playsinline preload="none" data-poster="static/media/gallery/light-bird/poster.jpg?v=1bd531b34e" src="static/media/gallery/light-bird/scene.mp4?v=132191f8cb" aria-label="A bird of light flutters in a brass cage"></video><span>BRAVER output</span></div>
+            </div>
+            <figcaption>A bird of light flutters in a brass cage</figcaption>
+          </figure>
+          <figure class="asset-pair">
+            <div class="asset-pair-frames">
+              <div><img src="static/media/gallery/macaw/ref.jpg?v=ebd27090d5" alt="RGB reference: a macaw spreads its wings" loading="lazy"><span>RGB reference</span></div>
+              <div><video data-autoplay data-asset="macaw" muted loop playsinline preload="none" data-poster="static/media/gallery/macaw/poster.jpg?v=90b87827d9" src="static/media/gallery/macaw/scene.mp4?v=2be377a1cc" aria-label="A macaw spreads its wings"></video><span>BRAVER output</span></div>
+            </div>
+            <figcaption>A macaw spreads its wings</figcaption>
+          </figure>
+          <figure class="asset-pair">
+            <div class="asset-pair-frames">
+              <div><img src="static/media/gallery/cloud-terrarium/ref.jpg?v=e65e208b8f" alt="RGB reference: a tiny cloud rains inside a glass terrarium" loading="lazy"><span>RGB reference</span></div>
+              <div><video data-autoplay data-asset="cloud-terrarium" muted loop playsinline preload="none" data-poster="static/media/gallery/cloud-terrarium/poster.jpg?v=7e14064a97" src="static/media/gallery/cloud-terrarium/scene.mp4?v=dddd73dafe" aria-label="A tiny cloud rains inside a glass terrarium"></video><span>BRAVER output</span></div>
+            </div>
+            <figcaption>A tiny cloud rains inside a glass terrarium</figcaption>
+          </figure>
+</div>
+  </div>
+
+</div>
+</section>
+
+<section class="section method-section" id="method">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">03 / Method</p>
+      <h2>One RGBA latent, three kinds of conditioning.</h2>
+    </div>
+    <p>Region-aware supervision shapes the RGBA autoencoder; background-diverse references and shared adaptation carry a pretrained video prior to all three tasks.</p>
+  </div>
+  <figure class="method-figure">
+    <button class="image-zoom" type="button" data-zoom="static/img/pipeline.png" data-caption="Unified text-, image-, and video-conditioned RGBA generation" aria-label="Enlarge the method overview">
+      <img src="static/img/pipeline.png?v=46e384751a" alt="Overview of the BRAVER pipeline: an RGBA autoencoder and a video diffusion transformer conditioned on text, an RGB image, or an RGB video" loading="lazy">
+    </button>
+    <figcaption class="paper-caption"><strong>Unified text-, image-, and video-conditioned RGBA generation.</strong> Ordinary RGB references enter without prior matting. Temporal masks mark no reference, a known first frame, or a known clip. A shared patch embedding and task modulation feed the Wan DiT; iterative denoising and the RGBA VAE decoder produce foreground and alpha videos.</figcaption>
+  </figure>
+  <div class="method-points">
+    <article>
+      <span class="point-number">01</span>
+      <h3>Region-aware alpha supervision</h3>
+      <p>The RGBA autoencoder is trained with opaque-core gradient regularization and FADE, which supervises boundary bands and translucent regions separately. Solid interiors stay solid while thin edges and soft transparency survive.</p>
+    </article>
+    <article>
+      <span class="point-number">02</span>
+      <h3>Background-diverse references (DEBAR)</h3>
+      <p>Training references are made by compositing a known RGBA asset over varied backgrounds, while the target stays the original asset. The background belongs to the condition and never to the output.</p>
+    </article>
+    <article>
+      <span class="point-number">03</span>
+      <h3>Shared adaptation with task modulation</h3>
+      <p>A frozen video prior is adapted with shared DoRA, one visual-condition projection and a small task embedding, so text, image and video conditioning use the same backbone and the same output representation.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section viewer-section" id="viewer" data-viewer>
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">04 / Video results</p>
+      <h2>Lift it out, place it anywhere.</h2>
+    </div>
+    <p>Drag across any panel to compare the RGB input with the predicted RGBA layer at the same pixel. The divider moves across all four backgrounds together.</p>
+  </div>
+
+  <p class="control-heading" id="clip-heading">Choose a clip</p>
+  <div class="case-tabs clip-tabs" role="tablist" aria-labelledby="clip-heading">
+    <button type="button" role="tab" aria-selected="true" data-case="snowflake" data-title="Snowflake" data-target="a six-armed ice crystal growing fine branching arms"><img src="static/media/v2v/thumbs/snowflake.jpg?v=b74a38e56a" alt="" width="52" height="52"><span>Snowflake</span></button>
+    <button type="button" role="tab" aria-selected="false" tabindex="-1" data-case="glass-koi" data-title="Glass koi" data-target="a koi carp of clear glass swimming in mid-air"><img src="static/media/v2v/thumbs/glass-koi.jpg?v=3b2023689f" alt="" width="52" height="52"><span>Glass koi</span></button>
+    <button type="button" role="tab" aria-selected="false" tabindex="-1" data-case="glass-lotus" data-title="Glass lotus" data-target="a lotus of clear glass opening on a shoreline"><img src="static/media/v2v/thumbs/glass-lotus.jpg?v=45fdd50e79" alt="" width="52" height="52"><span>Glass lotus</span></button>
+    <button type="button" role="tab" aria-selected="false" tabindex="-1" data-case="fire-lotus" data-title="Fire lotus" data-target="a lotus of blue flame glowing in a dark cave"><img src="static/media/v2v/thumbs/fire-lotus.jpg?v=46fb47ac48" alt="" width="52" height="52"><span>Fire lotus</span></button>
+    <button type="button" role="tab" aria-selected="false" tabindex="-1" data-case="diamond" data-title="Diamond" data-target="a brilliant-cut diamond turning slowly, scattering rainbow fire"><img src="static/media/v2v/thumbs/diamond.jpg?v=73dc06519c" alt="" width="52" height="52"><span>Diamond</span></button>
+    <button type="button" role="tab" aria-selected="false" tabindex="-1" data-case="glass-jellyfish" data-title="Glass jellyfish" data-target="a glass jellyfish drifting with trailing tentacles"><img src="static/media/v2v/thumbs/glass-jellyfish.jpg?v=490abd5d42" alt="" width="52" height="52"><span>Glass jellyfish</span></button>
+    <button type="button" role="tab" aria-selected="false" tabindex="-1" data-case="ice-butterfly" data-title="Ice butterfly" data-target="a butterfly of clear ice with fine veined wings"><img src="static/media/v2v/thumbs/ice-butterfly.jpg?v=750ef99c1d" alt="" width="52" height="52"><span>Ice butterfly</span></button>
+    <button type="button" role="tab" aria-selected="false" tabindex="-1" data-case="colour-burst" data-title="Colour burst" data-target="a bloom of coloured smoke opening like a flower"><img src="static/media/v2v/thumbs/colour-burst.jpg?v=8cc6d631ae" alt="" width="52" height="52"><span>Colour burst</span></button>
+  </div>
+
+  <div class="viewer" aria-label="Synchronized input and RGBA comparison">
+    <div class="viewer-top">
+      <div>
+        <h3 data-viewer-title>Snowflake</h3>
+      </div>
+      <fieldset class="layer-options">
+        <legend>Select a background</legend>
+        <button type="button" class="active" data-layer="all">All</button>
+        <button type="button" data-layer="checker">Checker</button>
+        <button type="button" data-layer="dark">Dark</button>
+        <button type="button" data-layer="dusk">Dusk</button>
+        <button type="button" data-layer="custom">Yours</button>
+      </fieldset>
+    </div>
+
+    <div class="compare-body">
+      <div class="source-views">
+        <figure>
+          <figcaption>Input RGB</figcaption>
+          <canvas data-source="input" width="400" height="400" role="img" aria-label="RGB input video"></canvas>
+        </figure>
+        <figure>
+          <figcaption>Predicted alpha</figcaption>
+          <canvas data-source="alpha" width="400" height="400" role="img" aria-label="Predicted alpha"></canvas>
+        </figure>
+      </div>
+
+      <div class="prediction-rows">
+        <div class="split-legend" aria-hidden="true"><span>← Input RGB</span><span>BRAVER RGBA →</span></div>
+        <div class="layer-grid" data-layer-grid>
+          <figure class="layer-cell" data-cell="checker">
+            <figcaption><i style="background:#c7d0db"></i>Checkerboard</figcaption>
+            <div class="split-view" role="slider" tabindex="0" aria-label="Divider between RGB input and RGBA over a checkerboard" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+              <canvas data-bg="checker" width="640" height="640"></canvas><span class="divider" aria-hidden="true"><b></b></span>
+            </div>
+          </figure>
+          <figure class="layer-cell" data-cell="dark">
+            <figcaption><i style="background:#0f1722"></i>Dark</figcaption>
+            <div class="split-view" role="slider" tabindex="0" aria-label="Divider between RGB input and RGBA over a dark background" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+              <canvas data-bg="color" data-a="#0f1722" width="640" height="640"></canvas><span class="divider" aria-hidden="true"><b></b></span>
+            </div>
+          </figure>
+          <figure class="layer-cell" data-cell="dusk">
+            <figcaption><i style="background:linear-gradient(#1b2a4e,#e8894a)"></i>Dusk gradient</figcaption>
+            <div class="split-view" role="slider" tabindex="0" aria-label="Divider between RGB input and RGBA over a dusk gradient" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+              <canvas data-bg="gradient" data-a="#1b2a4e" data-b="#e8894a" width="640" height="640"></canvas><span class="divider" aria-hidden="true"><b></b></span>
+            </div>
+          </figure>
+          <figure class="layer-cell" data-cell="custom">
+            <figcaption><i data-custom-chip style="background:#d9e7f5"></i>Your background</figcaption>
+            <div class="split-view" role="slider" tabindex="0" aria-label="Divider between RGB input and RGBA over your background" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+              <canvas data-bg="color" data-a="#d9e7f5" data-custom width="640" height="640"></canvas><span class="divider" aria-hidden="true"><b></b></span>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="playback">
+      <button type="button" class="play" data-replay aria-label="Replay from the first frame">↻ Replay</button>
+      <button type="button" class="step" data-step="-1" aria-label="Previous frame">‹</button>
+      <label class="frame-control-label" for="frame-seek">Frame</label>
+      <input id="frame-seek" type="range" min="1" max="49" value="1" step="1" aria-label="Video frame">
+      <button type="button" class="step" data-step="1" aria-label="Next frame">›</button>
+      <output data-frame-label for="frame-seek">F1 / 49</output>
+      <select data-speed aria-label="Playback speed">
+        <option value="0.5">0.5×</option>
+        <option value="1" selected>1×</option>
+      </select>
+      <button type="button" class="comparison-toggle" data-toggle aria-label="Pause the clip">Pause</button>
+    </div>
+
+    <div class="custom-row">
+      <span>Your background</span>
+      <label class="color-control">Color <input type="color" value="#d9e7f5" data-custom-color aria-label="Custom background color"></label>
+      <label class="file-button">Use your own image<input type="file" accept="image/*" data-custom-image></label>
+    </div>
+  </div>
+</section>
+
+<section class="band-dark" id="reuse">
+<div class="section reuse-section">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">05 / Reuse</p>
+      <h2>Lifted from one scene, dropped into another.</h2>
+    </div>
+    <p>Every asset here was generated inside its own cinematic clip, extracted as RGBA, then
+    placed into a photograph it never saw. Nothing is keyed or rotoscoped; the scene shows
+    through the glass, ice and water because the alpha carries it.</p>
+  </div>
+
+  <div class="reuse-filters" role="group" aria-label="Filter by material">
+      <button type="button" class="on" data-reuse-filter="all">All <b>18</b></button>
+      <button type="button" data-reuse-filter="GL">Glass <b>5</b></button>
+      <button type="button" data-reuse-filter="CR">Crystal <b>3</b></button>
+      <button type="button" data-reuse-filter="IC">Ice &amp; water <b>5</b></button>
+      <button type="button" data-reuse-filter="LI">Light <b>3</b></button>
+      <button type="button" data-reuse-filter="SI">Fabric <b>2</b></button>
+  </div>
+
+  <div class="reuse-grid">
+      <figure class="reuse-tile" data-group="GL">
+        <video data-autoplay muted loop playsinline preload="none" data-poster="static/media/reuse/glass-jellyfish.jpg?v=b7dd82feff" src="static/media/reuse/glass-jellyfish.mp4?v=097e637cc2" aria-label="Glass jellyfish in a Victorian greenhouse"></video>
+        <figcaption>Glass jellyfish in a Victorian greenhouse</figcaption>
+      </figure>
+      <figure class="reuse-tile" data-group="CR">
+        <video data-autoplay muted loop playsinline preload="none" data-poster="static/media/reuse/diamond.jpg?v=218031d999" src="static/media/reuse/diamond.mp4?v=8f23b68bd0" aria-label="Diamond on dark velvet"></video>
+        <figcaption>Diamond on dark velvet</figcaption>
+      </figure>
+      <figure class="reuse-tile" data-group="IC">
+        <video data-autoplay muted loop playsinline preload="none" data-poster="static/media/reuse/ice-rose.jpg?v=7592153099" src="static/media/reuse/ice-rose.mp4?v=198616fe62" aria-label="Ice rose in a snowy pine forest"></video>
+        <figcaption>Ice rose in a snowy pine forest</figcaption>
+      </figure>
+      <figure class="reuse-tile" data-group="LI">
+        <video data-autoplay muted loop playsinline preload="none" data-poster="static/media/reuse/rune-circle.jpg?v=0e263a8fc7" src="static/media/reuse/rune-circle.mp4?v=940bc95a1c" aria-label="Rune circle in a stone ruin"></video>
+        <figcaption>Rune circle in a stone ruin</figcaption>
+      </figure>
+      <figure class="reuse-tile" data-group="GL">
+        <video data-autoplay muted loop playsinline preload="none" data-poster="static/media/reuse/glass-dragonfly.jpg?v=6ec6071a4f" src="static/media/reuse/glass-dragonfly.mp4?v=cae5c42991" aria-label="Glass dragonfly over reeds"></video>
+        <figcaption>Glass dragonfly over reeds</figcaption>
+      </figure>
+      <figure class="reuse-tile" data-group="CR">
+        <video data-autoplay muted loop playsinline preload="none" data-poster="static/media/reuse/amethyst-cluster.jpg?v=0f7920b773" src="static/media/reuse/amethyst-cluster.mp4?v=8cca4f13dc" aria-label="Amethyst cluster on a museum shelf"></video>
+        <figcaption>Amethyst cluster on a museum shelf</figcaption>
+      </figure>
+      <figure class="reuse-tile" data-group="SI">
+        <video data-autoplay muted loop playsinline preload="none" data-poster="static/media/reuse/turquoise-chiffon.jpg?v=8ad09f1462" src="static/media/reuse/turquoise-chiffon.mp4?v=fc6616a6eb" aria-label="Turquoise chiffon over a meadow"></video>
+        <figcaption>Turquoise chiffon over a meadow</figcaption>
+      </figure>
+      <figure class="reuse-tile" data-group="IC">
+        <video data-autoplay muted loop playsinline preload="none" data-poster="static/media/reuse/snowflake.jpg?v=26951af783" src="static/media/reuse/snowflake.mp4?v=1560ba7b0c" aria-label="Snowflake crystal at a frosted window"></video>
+        <figcaption>Snowflake crystal at a frosted window</figcaption>
+      </figure>
+      <figure class="reuse-tile" data-group="LI">
+        <video data-autoplay muted loop playsinline preload="none" data-poster="static/media/reuse/golden-light-spiral.jpg?v=d2d5514bde" src="static/media/reuse/golden-light-spiral.mp4?v=b4b160a7f5" aria-label="Golden light spiral in a library"></video>
+        <figcaption>Golden light spiral in a library</figcaption>
+      </figure>
+      <figure class="reuse-tile" data-group="GL">
+        <video data-autoplay muted loop playsinline preload="none" data-poster="static/media/reuse/glass-seahorse.jpg?v=524dfb8bdf" src="static/media/reuse/glass-seahorse.mp4?v=2c56db68e4" aria-label="Glass seahorse on a whitewashed terrace"></video>
+        <figcaption>Glass seahorse on a whitewashed terrace</figcaption>
+      </figure>
+      <figure class="reuse-tile" data-group="IC">
+        <video data-autoplay muted loop playsinline preload="none" data-poster="static/media/reuse/water-lotus.jpg?v=0e03a79451" src="static/media/reuse/water-lotus.mp4?v=9a765caff7" aria-label="Water lotus over a garden pond"></video>
+        <figcaption>Water lotus over a garden pond</figcaption>
+      </figure>
+      <figure class="reuse-tile" data-group="CR">
+        <video data-autoplay muted loop playsinline preload="none" data-poster="static/media/reuse/emerald-leaves.jpg?v=aa4611723a" src="static/media/reuse/emerald-leaves.mp4?v=749a9d32e3" aria-label="Emerald leaves on a forest floor"></video>
+        <figcaption>Emerald leaves on a forest floor</figcaption>
+      </figure>
+      <figure class="reuse-tile" data-group="IC">
+        <video data-autoplay muted loop playsinline preload="none" data-poster="static/media/reuse/ice-butterfly.jpg?v=afb35bd823" src="static/media/reuse/ice-butterfly.mp4?v=bb5370722b" aria-label="Ice butterfly in a frosted garden"></video>
+        <figcaption>Ice butterfly in a frosted garden</figcaption>
+      </figure>
+      <figure class="reuse-tile" data-group="GL">
+        <video data-autoplay muted loop playsinline preload="none" data-poster="static/media/reuse/glass-owl.jpg?v=e6a23dd952" src="static/media/reuse/glass-owl.mp4?v=ebdb5e09ad" aria-label="Glass owl in a blue-hour forest"></video>
+        <figcaption>Glass owl in a blue-hour forest</figcaption>
+      </figure>
+      <figure class="reuse-tile" data-group="IC">
+        <video data-autoplay muted loop playsinline preload="none" data-poster="static/media/reuse/ice-orchid.jpg?v=4a3e9f32c7" src="static/media/reuse/ice-orchid.mp4?v=6fb5de2ee1" aria-label="Ice orchid at a chalet window"></video>
+        <figcaption>Ice orchid at a chalet window</figcaption>
+      </figure>
+      <figure class="reuse-tile" data-group="LI">
+        <video data-autoplay muted loop playsinline preload="none" data-poster="static/media/reuse/violet-sigil.jpg?v=928b82849e" src="static/media/reuse/violet-sigil.mp4?v=532a7c245c" aria-label="Violet sigil in a redwood forest"></video>
+        <figcaption>Violet sigil in a redwood forest</figcaption>
+      </figure>
+      <figure class="reuse-tile" data-group="SI">
+        <video data-autoplay muted loop playsinline preload="none" data-poster="static/media/reuse/red-silk.jpg?v=0e78f26378" src="static/media/reuse/red-silk.mp4?v=081c979089" aria-label="Red silk at a temple gate"></video>
+        <figcaption>Red silk at a temple gate</figcaption>
+      </figure>
+      <figure class="reuse-tile" data-group="GL">
+        <video data-autoplay muted loop playsinline preload="none" data-poster="static/media/reuse/glass-whale.jpg?v=bc41fad320" src="static/media/reuse/glass-whale.mp4?v=1dc1ac6fa5" aria-label="Glass whale above a mountain lake"></video>
+        <figcaption>Glass whale above a mountain lake</figcaption>
+      </figure>
+  </div>
+</div>
+</section>
+
+<section class="section panel-section" id="panels">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">06 / Application</p>
+      <h2>Interface overlays, generated with their own transparency.</h2>
+    </div>
+    <p>Short-form drama leans on holographic HUDs: status bars, radar sweeps, skill wheels.
+    Each panel here was generated inside a cinematic shot, extracted as RGBA by BRAVER, and
+    composited back over footage. The glass stays see-through, so the scene reads through the
+    panel instead of behind an opaque card.</p>
+  </div>
+
+  <div class="panel-grid" data-panel-grid>
+      <figure class="panel-tile">
+        <video data-autoplay muted loop playsinline preload="none" data-poster="static/media/panels/radial-menu.jpg?v=4092e53e53" src="static/media/panels/radial-menu.mp4?v=366005665f" aria-label="A radial menu turns inside a temple"></video>
+        <figcaption>A radial menu turns inside a temple</figcaption>
+      </figure>
+      <figure class="panel-tile">
+        <video data-autoplay muted loop playsinline preload="none" data-poster="static/media/panels/radar-disc.jpg?v=d0c799af09" src="static/media/panels/radar-disc.mp4?v=924d42a9ba" aria-label="A radar disc sweeps in a dark forest"></video>
+        <figcaption>A radar disc sweeps in a dark forest</figcaption>
+      </figure>
+      <figure class="panel-tile">
+        <video data-autoplay muted loop playsinline preload="none" data-poster="static/media/panels/status-panel.jpg?v=9bd07ee083" src="static/media/panels/status-panel.mp4?v=ade95e93aa" aria-label="A status panel with filling progress bars"></video>
+        <figcaption>A status panel with filling progress bars</figcaption>
+      </figure>
+      <figure class="panel-tile">
+        <video data-autoplay muted loop playsinline preload="none" data-poster="static/media/panels/lock-on-reticle.jpg?v=7f71f13d43" src="static/media/panels/lock-on-reticle.mp4?v=35097a30b4" aria-label="A lock-on reticle closes on a ravine"></video>
+        <figcaption>A lock-on reticle closes on a ravine</figcaption>
+      </figure>
+      <figure class="panel-tile">
+        <video data-autoplay muted loop playsinline preload="none" data-poster="static/media/panels/skill-tree.jpg?v=eacbf952d1" src="static/media/panels/skill-tree.mp4?v=5a121db707" aria-label="A hexagonal skill tree in a server hall"></video>
+        <figcaption>A hexagonal skill tree in a server hall</figcaption>
+      </figure>
+      <figure class="panel-tile">
+        <video data-autoplay muted loop playsinline preload="none" data-poster="static/media/panels/star-map.jpg?v=ca771ed479" src="static/media/panels/star-map.mp4?v=2fa2e8bf0c" aria-label="A star map over a tidal flat"></video>
+        <figcaption>A star map over a tidal flat</figcaption>
+      </figure>
+      <figure class="panel-tile">
+        <video data-autoplay muted loop playsinline preload="none" data-poster="static/media/panels/light-pillar.jpg?v=c5a6efa230" src="static/media/panels/light-pillar.mp4?v=d45feb2afe" aria-label="A light pillar panel above a valley"></video>
+        <figcaption>A light pillar panel above a valley</figcaption>
+      </figure>
+      <figure class="panel-tile">
+        <video data-autoplay muted loop playsinline preload="none" data-poster="static/media/panels/mission-card.jpg?v=106283492f" src="static/media/panels/mission-card.mp4?v=73133b065d" aria-label="A mission card on a rainy street"></video>
+        <figcaption>A mission card on a rainy street</figcaption>
+      </figure>
+      <figure class="panel-tile">
+        <video data-autoplay muted loop playsinline preload="none" data-poster="static/media/panels/inventory-grid.jpg?v=1fc06c2112" src="static/media/panels/inventory-grid.mp4?v=c8cec786f8" aria-label="An inventory grid in a tavern"></video>
+        <figcaption>An inventory grid in a tavern</figcaption>
+      </figure>
+      <figure class="panel-tile">
+        <video data-autoplay muted loop playsinline preload="none" data-poster="static/media/panels/attribute-readout.jpg?v=08c3a306c5" src="static/media/panels/attribute-readout.mp4?v=72c71f566d" aria-label="An attribute readout in a marble hall"></video>
+        <figcaption>An attribute readout in a marble hall</figcaption>
+      </figure>
+      <figure class="panel-tile">
+        <video data-autoplay muted loop playsinline preload="none" data-poster="static/media/panels/energy-bar.jpg?v=e10050274f" src="static/media/panels/energy-bar.mp4?v=ff3de65e14" aria-label="An energy bar charges in a workshop"></video>
+        <figcaption>An energy bar charges in a workshop</figcaption>
+      </figure>
+      <figure class="panel-tile">
+        <video data-autoplay muted loop playsinline preload="none" data-poster="static/media/panels/data-waterfall.jpg?v=eefe821ee2" src="static/media/panels/data-waterfall.mp4?v=51461b1875" aria-label="A data waterfall in a night office"></video>
+        <figcaption>A data waterfall in a night office</figcaption>
+      </figure>
+      <figure class="panel-tile" data-extra>
+        <video data-autoplay muted loop playsinline preload="none" data-poster="static/media/panels/health-bar.jpg?v=115e074464" src="static/media/panels/health-bar.mp4?v=7450363f63" aria-label="A health bar among bamboo"></video>
+        <figcaption>A health bar among bamboo</figcaption>
+      </figure>
+      <figure class="panel-tile" data-extra>
+        <video data-autoplay muted loop playsinline preload="none" data-poster="static/media/panels/split-screen.jpg?v=0e48ca80e9" src="static/media/panels/split-screen.mp4?v=811a5501d6" aria-label="A split-screen compare in a gallery"></video>
+        <figcaption>A split-screen compare in a gallery</figcaption>
+      </figure>
+      <figure class="panel-tile" data-extra>
+        <video data-autoplay muted loop playsinline preload="none" data-poster="static/media/panels/scanning-frame.jpg?v=f8238d924e" src="static/media/panels/scanning-frame.mp4?v=957eeaab9f" aria-label="A scanning frame in a laboratory"></video>
+        <figcaption>A scanning frame in a laboratory</figcaption>
+      </figure>
+      <figure class="panel-tile" data-extra>
+        <video data-autoplay muted loop playsinline preload="none" data-poster="static/media/panels/double-frame-hud.jpg?v=9045e3bf9d" src="static/media/panels/double-frame-hud.mp4?v=8b32467e08" aria-label="A double-frame HUD in a car park"></video>
+        <figcaption>A double-frame HUD in a car park</figcaption>
+      </figure>
+  </div>
+  <button type="button" class="panel-more" data-panel-more>Show all 16 panels</button>
+</section>
+
+<section class="section results-section" id="results">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">07 / Results</p>
+      <h2>Lower alpha error, less background carried along.</h2>
+    </div>
+    <p>Video-to-RGBA on 500 held-out cases, against the best baseline for each metric.</p>
+  </div>
+
+  <div class="result-summary" aria-label="Headline results">
+    <div class="result-card"><strong>66.9%</strong><p>Reduction in alpha error</p><span>MAD · 27.68 vs. 83.74</span></div>
+    <div class="result-card"><strong>65.5%</strong><p>Reduction in background leakage</p><span>Leakage · 2.86 vs. 8.30</span></div>
+    <div class="result-card"><strong>+1.39 dB</strong><p>Premultiplied-RGB reconstruction over Wan-Alpha</p><span>VAE PSNR · alpha +0.91 dB</span></div>
+  </div>
+
+  <h3 class="chart-group-title">Video → RGBA, 500 cases</h3>
+  <div class="chart-grid" data-charts="lead"></div>
+
+  <details class="tables">
+    <summary>All numbers as tables</summary>
+    <div class="table-grid">
+      <div class="table-wrap">
+        <table>
+          <caption>Video → RGBA, alpha reconstruction (500 cases, lower is better)</caption>
+          <thead><tr><th scope="col">Method</th><th scope="col">MAD</th><th scope="col">MSE</th><th scope="col">GRAD</th><th scope="col">CONN</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">MatAnyone</th><td>106.436</td><td>90.037</td><td>12.215</td><td>44.490</td></tr>
+            <tr><th scope="row">MatAnyone 2</th><td>97.344</td><td>81.635</td><td>9.725</td><td>40.605</td></tr>
+            <tr><th scope="row">SAM2Matting</th><td>83.738</td><td>65.374</td><td>13.896</td><td>34.376</td></tr>
+            <tr><th scope="row">VideoMaMa</th><td>106.723</td><td>86.424</td><td>11.667</td><td>44.209</td></tr>
+            <tr class="ours"><th scope="row">BRAVER</th><td class="best">27.677</td><td class="best">13.980</td><td class="best">7.338</td><td class="best">10.218</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>Video → RGBA, compositing over new backgrounds (PSNR in dB, higher is better; leakage and halo, lower is better)</caption>
+          <thead><tr><th scope="col">Method</th><th scope="col">Black</th><th scope="col">White</th><th scope="col">Colored</th><th scope="col">Leakage</th><th scope="col">Halo</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">MatAnyone</th><td>30.16</td><td>29.23</td><td>29.30</td><td>17.82</td><td>91.71</td></tr>
+            <tr><th scope="row">MatAnyone 2</th><td>31.73</td><td>30.88</td><td>30.97</td><td>18.31</td><td>80.45</td></tr>
+            <tr><th scope="row">SAM2Matting</th><td>29.40</td><td>29.46</td><td>28.85</td><td>8.30</td><td>85.35</td></tr>
+            <tr><th scope="row">VideoMaMa</th><td>28.98</td><td>28.55</td><td>28.34</td><td>16.88</td><td>100.74</td></tr>
+            <tr class="ours"><th scope="row">BRAVER</th><td class="best">31.83</td><td class="best">31.73</td><td class="best">31.01</td><td class="best">2.86</td><td class="best">54.11</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>Text → RGBA (100 prompts, white-background composites, higher is better)</caption>
+          <thead><tr><th scope="col">Method</th><th scope="col">Alignment</th><th scope="col">Aesthetic</th><th scope="col">Naturalness</th><th scope="col">Flicker</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Wan2.1-T2V + MatAnyone</th><td>4.20</td><td>0.5701</td><td>4.82</td><td>0.9874</td></tr>
+            <tr><th scope="row">Wan-Alpha</th><td>3.90</td><td>0.5817</td><td>4.85</td><td>0.9914</td></tr>
+            <tr><th scope="row">LayerFlow</th><td>2.73</td><td>0.4558</td><td>2.97</td><td>0.9647</td></tr>
+            <tr><th scope="row">TransPixeler</th><td>2.77</td><td>0.4039</td><td>3.66</td><td>0.9809</td></tr>
+            <tr class="ours"><th scope="row">BRAVER</th><td class="best">4.25</td><td class="best">0.5969</td><td class="best">4.87</td><td class="best">0.9919</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>Image → RGBA without a matte (VBench, higher is better)</caption>
+          <thead><tr><th scope="col">Method</th><th scope="col">Aesthetic</th><th scope="col">Smoothness</th><th scope="col">Subject consistency</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Wan2.1-I2V + SAM2Matting</th><td>0.6004</td><td>0.9887</td><td>0.8312</td></tr>
+            <tr><th scope="row">Wan2.1-I2V + MatAnyone</th><td>0.6025</td><td>0.9885</td><td>0.8398</td></tr>
+            <tr><th scope="row">Wan2.1-I2V + MatAnyone 2</th><td>0.6060</td><td>0.9887</td><td>0.8385</td></tr>
+            <tr class="ours"><th scope="row">BRAVER</th><td class="best">0.6266</td><td class="best">0.9948</td><td class="best">0.8560</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>RGBA autoencoder reconstruction (PSNR in dB)</caption>
+          <thead><tr><th scope="col">Method</th><th scope="col">Alpha PSNR</th><th scope="col">Premultiplied-RGB PSNR</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Wan-Alpha</th><td>39.043</td><td>35.557</td></tr>
+            <tr><th scope="row">BRAVER without FADE</th><td>39.545</td><td>35.692</td></tr>
+            <tr class="ours"><th scope="row">BRAVER</th><td class="best">39.948</td><td class="best">36.943</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </details>
+
+</section>
+
+<section class="section cite-section" id="cite">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Citation</p>
+      <h2>BibTeX</h2>
+    </div>
+  </div>
+  <div class="bibtex">
+    <button type="button" data-copy="#bibtex">Copy</button>
+<pre id="bibtex">@article{li2026braver,
+  title   = {BRAVER: Animating RGB References into Reusable RGBA Videos},
+  author  = {Li, Mingwei and Chang, Shuning and Yang, Yi},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</pre>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <a class="brand" href="#top"><img class="brand-mark" src="static/img/icon.svg?v=337af5a3f4" alt="" width="28" height="28">BRAVER</a>
+  <p>Animating RGB References into Reusable RGBA Videos</p>
+  <p>All clips are model outputs selected by the authors. Reference images and input videos were produced with image and video generators.</p>
+</footer>
+
+<dialog id="lightbox" aria-label="Enlarged figure">
+  <div class="lightbox-toolbar">
+    <p id="lightbox-caption"></p>
+    <div class="zoom-controls">
+      <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+      <span id="zoom-level">100%</span>
+      <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+    </div>
+    <button type="button" id="close-lightbox" aria-label="Close enlarged figure">Close ×</button>
+  </div>
+  <div class="lightbox-content"><img id="lightbox-image" alt=""></div>
+</dialog>
+
+<div class="chart-tip" role="status" aria-live="polite" hidden></div>
+
+<noscript><p class="noscript">Enable JavaScript to switch clips, change backgrounds and draw the charts. The figures and the result tables remain available above.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,93 @@
+WEBVTT
+
+c01
+00:00:00.900 --> 00:00:04.200
+Lift a snowflake out of an ordinary video.
+
+c02
+00:00:04.500 --> 00:00:07.200
+One asset. Any background.
+
+c03
+00:00:07.550 --> 00:00:08.250
+BRAVER.
+
+c03b
+00:00:08.300 --> 00:00:12.750
+Animating RGB references into reusable RGBA videos.
+
+c04
+00:00:12.900 --> 00:00:16.200
+A generated video bakes its scene into every pixel.
+
+c05
+00:00:16.350 --> 00:00:20.000
+To reuse the ring, it must come out with its glow, and nothing else.
+
+c06
+00:00:20.100 --> 00:00:23.550
+Matting after the fact loses glass, glow, and thin edges.
+
+c07
+00:00:23.600 --> 00:00:25.500
+One model. Three ways in.
+
+c08
+00:00:25.700 --> 00:00:28.300
+Start with a prompt.
+
+c09
+00:00:28.600 --> 00:00:31.700
+No backdrop is drawn, so none has to be removed.
+
+c10
+00:00:32.000 --> 00:00:34.500
+Each from a single sentence.
+
+c11
+00:00:35.000 --> 00:00:39.900
+From an image, the subject comes along. The room stays behind.
+
+c12
+00:00:40.300 --> 00:00:44.300
+A crystal phoenix. A fox of blue flame. A bubbling potion.
+
+c13
+00:00:44.600 --> 00:00:47.300
+From video, lift the effect out of the shot.
+
+c14
+00:00:47.500 --> 00:00:50.700
+Same motion, same timing, now on any background.
+
+c15
+00:00:50.900 --> 00:00:53.900
+Input on the left, BRAVER on the right.
+
+m1
+00:00:54.600 --> 00:01:00.500
+Text, image, or video. One shared transformer denoises a single RGBA latent.
+
+m2
+00:01:01.000 --> 00:01:06.600
+The autoencoder supervises solid cores, soft edges, and translucency separately.
+
+m3
+00:01:07.000 --> 00:01:11.800
+In training, each asset sits on many backgrounds. The target never changes.
+
+c16
+00:01:15.900 --> 00:01:22.000
+Smoke, water, light and glass, each with its own alpha.
+
+c17
+00:01:23.000 --> 00:01:27.200
+Interface overlays, generated with their own transparency.
+
+c18
+00:01:27.400 --> 00:01:31.400
+Every panel, lifted from its own shot.
+
+c22
+00:01:32.300 --> 00:01:36.950
+BRAVER. One asset, any background.
