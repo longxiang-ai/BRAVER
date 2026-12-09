@@ -295,8 +295,8 @@
     <p>Region-aware supervision shapes the RGBA autoencoder; background-diverse references and shared adaptation carry a pretrained video prior to all three tasks.</p>
   </div>
   <figure class="method-figure">
-    <button class="image-zoom" type="button" data-zoom="static/img/pipeline.png" data-caption="Unified text-, image-, and video-conditioned RGBA generation" aria-label="Enlarge the method overview">
-      <img src="static/img/pipeline.png?v=46e384751a" alt="Overview of the BRAVER pipeline: an RGBA autoencoder and a video diffusion transformer conditioned on text, an RGB image, or an RGB video" loading="lazy">
+    <button class="image-zoom" type="button" data-zoom="static/img/pipeline.svg" data-caption="Unified text-, image-, and video-conditioned RGBA generation" aria-label="Enlarge the method overview">
+      <img src="static/img/pipeline.svg?v=80d564181e" width="1224" height="530" alt="Overview of the BRAVER pipeline: an RGBA autoencoder and a video diffusion transformer conditioned on text, an RGB image, or an RGB video" loading="lazy">
     </button>
     <figcaption class="paper-caption"><strong>Unified text-, image-, and video-conditioned RGBA generation.</strong> Ordinary RGB references enter without prior matting. Temporal masks mark no reference, a known first frame, or a known clip. A shared patch embedding and task modulation feed the Wan DiT; iterative denoising and the RGBA VAE decoder produce foreground and alpha videos.</figcaption>
   </figure>
